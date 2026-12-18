@@ -1,6 +1,6 @@
 
 import API_URL from '../api';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 
@@ -10,16 +10,24 @@ function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const submittingRef = useRef(false);
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
 
+    // Prevent duplicate submissions.
+    if (submittingRef.current) return;
+
     if (!email.trim() || !password.trim()) {
       alert('Please enter your email and password.');
       return;
     }
+
+    submittingRef.current = true;
+    setIsSubmitting(true);
 
     try {
       const response = await fetch(`${API_URL}/auth/login`, {
@@ -28,7 +36,7 @@ function Login() {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          email,
+          email: email.trim(),
           password
         })
       });
@@ -49,6 +57,10 @@ function Login() {
     } catch (error) {
       console.error('Login Error:', error);
       alert('Unable to connect to the server. Please try again.');
+
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
     }
   };
 
@@ -68,13 +80,13 @@ function Login() {
 
           <div className="auth-form-group">
             <label>Email Address</label>
-
             <input
               type="email"
               placeholder="Enter your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              disabled={isSubmitting}
             />
           </div>
 
@@ -88,6 +100,7 @@ function Login() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
+                disabled={isSubmitting}
               />
 
               <button
@@ -96,34 +109,21 @@ function Login() {
                 onClick={() => setShowPassword(!showPassword)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 title={showPassword ? 'Hide password' : 'Show password'}
+                disabled={isSubmitting}
               >
                 {showPassword ? (
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
+                  <svg viewBox="0 0 24 24" width="20" height="20"
+                    fill="none" stroke="currentColor" strokeWidth="2"
+                    strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3 3l18 18" />
                     <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
                     <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.3 4.5 9 7-.3 1.1-1.1 2.4-2.3 3.5" />
                     <path d="M6.6 6.6C4.5 7.8 3.4 9.7 3 12c.7 2.5 4 7 9 7 1.1 0 2.1-.2 3-.6" />
                   </svg>
                 ) : (
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
+                  <svg viewBox="0 0 24 24" width="20" height="20"
+                    fill="none" stroke="currentColor" strokeWidth="2"
+                    strokeLinecap="round" strokeLinejoin="round">
                     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
                     <circle cx="12" cy="12" r="3" />
                   </svg>
@@ -134,7 +134,7 @@ function Login() {
 
           <div className="login-options">
             <label className="remember-me">
-              <input type="checkbox" />
+              <input type="checkbox" disabled={isSubmitting} />
               <span>Remember Me</span>
             </label>
 
@@ -143,8 +143,13 @@ function Login() {
             </Link>
           </div>
 
-          <button type="submit" className="auth-submit-btn">
-            Login
+          <button
+            type="submit"
+            className="auth-submit-btn"
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+          >
+            {isSubmitting ? 'Signing in...' : 'Login'}
           </button>
 
         </form>
