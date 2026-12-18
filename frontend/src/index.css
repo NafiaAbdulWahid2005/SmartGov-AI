@@ -1,0 +1,190 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #25213a;
+  background: #faf9ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --primary: #6842b8;
+  --primary-dark: #4d2c91;
+  --primary-light: #eee7ff;
+  --text-dark: #25213a;
+  --text-muted: #77738a;
+  --background: #faf9ff;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =================================
+   AI CITIZEN ASSISTANT
+================================= */
+
+.ai-section {
+  padding: 100px 7%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 70px;
+  background: #ffffff;
+}
+
+.ai-content h2 {
+  font-size: 38px;
+  line-height: 1.3;
+  color: #30234b;
+  margin: 18px 0;
+}
+
+.ai-content h2 span {
+  color: #6842b8;
+}
+
+.ai-content > p {
+  color: #77738a;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.ai-features {
+  display: grid;
+  gap: 15px;
+  margin-bottom: 30px;
+  color: #55516a;
+  font-size: 14px;
+}
+
+.ai-features div::first-letter {
+  color: #6842b8;
+}
+
+.ai-btn {
+  padding: 14px 23px;
+  background: #6842b8;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.ai-btn:hover {
+  background: #4d2c91;
+}
+
+/* AI Preview Card */
+
+.ai-visual {
+  padding: 40px 30px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #f5f0ff, #eee7ff);
+  border: 1px solid #e5dafa;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(70, 40, 120, 0.08);
+}
+
+.ai-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #6842b8;
+  color: white;
+  border-radius: 18px;
+  font-size: 35px;
+}
+
+.ai-visual h3 {
+  color: #30234b;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.ai-visual > p {
+  color: #77738a;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.ai-message {
+  padding: 17px;
+  background: white;
+  border: 1px solid #e5dafa;
+  border-radius: 10px;
+  color: #9993a9;
+  font-size: 12px;
+  text-align: left;
+}
+
+.ai-note {
+  margin-top: 20px;
+  color: #6842b8;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+
+@media (max-width: 800px) {
+  .ai-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 500px) {
+  .ai-section {
+    padding: 65px 6%;
+  }
+
+  .ai-content h2 {
+    font-size: 30px;
+  }
+
+  .ai-visual {
+    padding: 30px 20px;
+  }
+}
