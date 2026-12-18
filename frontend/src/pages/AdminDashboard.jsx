@@ -1,6 +1,6 @@
+
 import API_URL from '../api';
 import { useCallback, useEffect, useState } from 'react';
-
 
 const STAT_CARDS = [
   { key: 'total', label: 'Total Applications', icon: '📋' },
@@ -67,8 +67,8 @@ function AdminDashboard() {
 
       const [statisticsResponse, applicationsResponse] =
         await Promise.all([
-          fetch(`${API_URL}/statistics`, { headers }),
-          fetch(`${API_URL}/applications?${query.toString()}`, {
+          fetch(`${API_URL}/admin/statistics`, { headers }),
+          fetch(`${API_URL}/admin/applications?${query.toString()}`, {
             headers
           })
         ]);
@@ -129,7 +129,7 @@ function AdminDashboard() {
       setSuccess('');
 
       const response = await fetch(
-        `${API_URL}/applications/${selectedApplication._id}`,
+        `${API_URL}/admin/applications/${selectedApplication._id}`,
         {
           method: 'PUT',
           headers: {
